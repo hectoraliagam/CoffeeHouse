@@ -1,0 +1,41 @@
+// BLOCKS: BLOG
+
+@use '../base/variables' as *;
+@use '../base/mixins';
+
+.blog {
+  padding: $padding-soft-tb;
+  text-align: center;
+
+  &__cards {
+    @include mixins.flex-center($justify: space-between);
+  }
+
+  &__card {
+    padding: 15px 55px;
+  }
+
+  &__card-img {
+    width: 250px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+
+  &__card-title {
+    font-size: 25px;
+    color: $color-blog-tertiary;
+  }
+
+
+  @include mixins.respond(md) {
+    padding: 30px;
+
+    &__cards {
+      flex-direction: column;
+    }
+
+    &__card {
+      padding: 10px;
+    }
+  }
+}

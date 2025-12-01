@@ -1,0 +1,55 @@
+// BLOCKS: GENERAL
+
+@use '../base/variables' as *;
+@use '../base/mixins';
+
+.general {
+  display: flex;
+
+  &__content {
+    width: 50%;
+    padding: 100px 250px 100px 100px;
+    background-color: $bgcolor-general-primary;
+  }
+
+  &__image {
+    width: 50%;
+  }
+
+  &__image--right {
+    @include mixins.bg-image("../../images/coffee-1.jpg");
+  }
+
+  &__image--left {
+    @include mixins.bg-image("../../images/coffee-2.jpg");
+  }
+
+  &__title {
+    font-size: 55px;
+    line-height: 70px;
+    color: $color-general-primary;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  &__text {
+    font-size: 16px;
+    color: $color-general-secondary;
+    margin: 25px 0 45px 0;
+  }
+
+
+  @include mixins.respond(md) {
+    flex-direction: column;
+
+    &__content {
+      width: 100%;
+      padding: 30px;
+      text-align: center;
+    }
+
+    &__image {
+      display: none;
+    }
+  }
+}

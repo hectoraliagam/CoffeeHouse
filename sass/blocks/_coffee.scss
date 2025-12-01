@@ -1,0 +1,77 @@
+// BLOCKS: COFFEE
+
+@use '../base/variables' as *;
+@use '../base/mixins';
+
+.coffee {
+  padding: $padding-soft-tb;
+  background-color: $bgcolor-coffee;
+  position: relative;
+
+  &__content {
+    text-align: center;
+  }
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  &__title {
+    font-size: 55px;
+    line-height: 70px;
+    color: $color-coffee-primary;
+    text-transform: uppercase;
+    padding: $padding-hard-rl;
+    margin-bottom: 15px;
+  }
+
+  &__description {
+    font-size: 16px;
+    color: $color-coffee-secondary;
+    padding: $padding-hard-rl;
+    margin-bottom: 35px;
+  }
+
+  &__cards {
+    @include mixins.flex-center($justify: space-between);
+    margin-bottom: 50px;
+  }
+
+  &__card {
+    padding: 0 25px;
+  }
+
+  &__card-img {
+    width: 200px;
+  }
+
+  &__card-title {
+    color: $color-coffee-primary;
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+
+  @include mixins.respond(md) {
+    padding: 30px;
+
+    &__title {
+      padding: 0;
+    }
+
+    &__description {
+      padding: 0;
+    }
+
+    &__cards {
+      flex-direction: column;
+      margin-bottom: 0;
+    }
+
+    &__card-img {
+      display: none;
+    }
+  }
+}

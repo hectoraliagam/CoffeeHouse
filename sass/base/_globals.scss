@@ -1,0 +1,12 @@
+// BASE: GLOBALS
+
+@use 'variables' as *;
+
+body {
+  font-family: $font-main;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}

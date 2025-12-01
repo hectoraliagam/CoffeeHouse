@@ -1,0 +1,111 @@
+// LAYOUT: HEADER
+
+@use '../base/variables' as *;
+@use '../base/mixins';
+
+.header {
+  @include mixins.bg-overlay("../../images/bg.jpg", $attachment: local);
+  min-height: 70vh;
+  @include mixins.flex-center();
+
+  &__menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    @include mixins.flex-center($justify: space-between);
+  }
+
+  &__logo {
+    color: $color-header-tertiary;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  &__toggle-input {
+    display: none;
+  }
+
+  &__toggle-icon {
+    width: 25px;
+  }
+
+  &__toggle-label {
+    cursor: pointer;
+    display: none;
+  }
+
+  &__nav-item {
+    position: relative;
+    float: left;
+  }
+
+  &__nav-link {
+    font-size: 18px;
+    padding: 20px;
+    color: $color-header-tertiary;
+    display: block;
+    font-weight: 600;
+  }
+
+  &__nav-link:hover {
+    color: $color-header-tertiary-hover;
+  }
+
+  &__content {
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 75px;
+    line-height: 80px;
+    color: $color-header-primary;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+  }
+
+  &__text {
+    font-size: 16px;
+    color: $color-header-secondary;
+    padding: $padding-hard-rl;
+    margin-bottom: 25px;
+  }
+
+
+  @include mixins.respond(md) {
+    min-height: 0vh;
+
+    &__menu {
+      padding: 30px;
+    }
+
+    &__toggle-label {
+      display: initial;
+    }
+
+    &__toggle-input:checked ~ &__nav {
+      display: initial;
+    }
+
+    &__nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: $bgcolor-header-tertiary;
+      display: none;
+    }
+
+    &__nav-item {
+      width: 100%;
+    }
+
+    &__content {
+      padding: 100px 30px;
+    }
+
+    &__text {
+      padding: 0;
+    }
+  }
+}

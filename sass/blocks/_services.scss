@@ -1,0 +1,65 @@
+// BLOCKS: SERVICES
+
+@use '../base/mixins';
+@use '../base/variables' as *;
+
+.services {
+  @include mixins.bg-overlay("../../images/bg2.jpg");
+  padding: $padding-soft-tb;
+
+  &__content {
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 55px;
+    line-height: 70px;
+    color: $color-services-primary;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+  }
+
+  &__text {
+    font-size: 16px;
+    color: $color-services-secondary;
+    margin-bottom: 50px;
+    padding: $padding-soft-rl;
+  }
+
+  &__cards {
+    @include mixins.flex-center($justify: space-between);
+    margin-bottom: 50px;
+  }
+
+  &__card {
+    padding: $padding-soft-rl;
+  }
+
+  &__card-img {
+    width: 25px;
+    margin-bottom: 15px;
+  }
+
+  &__card-title {
+    color: $color-services-tertiary;
+    font-size: 18px;
+  }
+
+
+  @include mixins.respond(md) {
+    padding: 30px;
+
+    &__text {
+      padding: 0;
+    }
+
+    &__cards {
+      flex-direction: column;
+      margin-bottom: 0;
+    }
+
+    &__card {
+      margin-bottom: 25px;
+    }
+  }
+}

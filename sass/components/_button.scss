@@ -1,0 +1,18 @@
+// COMPONENTS: BUTTON
+
+@use '../base/variables' as *;
+
+.btn {
+  display: inline-block;
+  text-transform: uppercase;
+
+  &:hover {
+    background-color: $bgcolor-btn-hover
+  }
+
+  &--info {
+    padding: 11px 35px;
+    background-color: $bgcolor-btn;
+    color: $color-btn;
+  }
+}

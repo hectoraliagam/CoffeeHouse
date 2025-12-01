@@ -1,0 +1,35 @@
+// LAYOUT: FOOTER
+
+@use '../base/variables' as *;
+@use '../base/mixins';
+
+.footer {
+  padding: $padding-soft-tb;
+  background-color: $bgcolor-footer;
+
+  &__content {
+    @include mixins.flex-center($justify: space-between);
+  }
+
+  &__column-title {
+    font-size: 18px;
+    color: $color-footer-primary;
+    margin-bottom: 15px;
+  }
+
+  &__link {
+    font-size: 16px;
+    color: $color-footer-tertiary;
+    display: block;
+    margin-bottom: 15px;
+  }
+
+
+  @include mixins.respond(md) {
+    padding: 30px;
+
+    &__content {
+      @include mixins.flex-center($align: center, $direction: column)
+    }
+  }
+}

@@ -1,0 +1,38 @@
+// BASE: MIXINS
+
+@use 'variables' as *;
+
+@mixin flex-center($justify: center, $align: center, $direction: row, $wrap: nowrap) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+  flex-wrap: $wrap;
+}
+
+@mixin bg-image($image-path, $size: cover, $position: center) {
+  background-image: url(#{$image-path});
+  background-size: $size;
+  background-position: $position;
+  background-repeat: no-repeat;
+}
+
+@mixin bg-overlay($image-path, $color: $black, $opacity: $overlay-opacity, $size: cover, $position: center, $attachment: fixed) {
+  background-image: linear-gradient(rgba($color, $opacity), rgba($color, $opacity)), url(#{$image-path});
+  background-size: $size;
+  background-position: $position;
+  background-repeat: no-repeat;
+  background-attachment: $attachment;
+}
+
+@mixin respond($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: $bp-sm) { @content; }
+  } @else if $breakpoint == md {
+    @media (max-width: $bp-md) { @content; }
+  } @else if $breakpoint == lg {
+    @media (max-width: $bp-lg) { @content; }
+  } @else if $breakpoint == xl {
+    @media (max-width: $bp-xl) { @content; }
+  }
+}
